@@ -1,3 +1,13 @@
+---
+title: CLIP
+emoji: 🔗
+colorFrom: blue
+colorTo: indigo
+sdk: gradio
+app_file: app.py
+pinned: false
+---
+
 # CLIP
 
 [![Open in Google Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JohnJoel4/CLIP/blob/main/notebooks/experiment.ipynb)
