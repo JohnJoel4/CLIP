@@ -25,6 +25,25 @@ Scores how well an image matches a list of text descriptions, without training a
 - How long does inference take in your runtime?
 - What are its failure cases and practical limitations?
 
+## Recorded sample zero-shot classification (one image)
+
+The supplied Colab run used `openai/clip-vit-base-patch32` to compare the image with five candidate text descriptions.
+
+| Rank | Candidate description | Softmax score |
+|---:|---|---:|
+| 1 | a golden retriever dog | 99.901% |
+| 2 | a plate of food | 0.091% |
+| 3 | a sports car | 0.007% |
+| 4 | a mountain landscape | 0.000% |
+| 5 | a city skyline | 0.000% |
+
+- **Top-ranked description:** `a golden retriever dog`
+- **Run reference:** [Saved CLIP Colab run Gist](https://gist.github.com/JohnJoel4/b2f1e6d6c46af643c17b690059a31407)
+
+**Interpretation:** For this image and this particular set of five candidate descriptions, CLIP strongly preferred `a golden retriever dog`. These are softmax scores normalized across the supplied candidates; they are not calibrated probabilities or dataset-level accuracy. Changing the candidate descriptions can change the score distribution and ranking. This single-image result does not establish general classification accuracy.
+
+**Evaluation status:** Qualitative one-image smoke test only. A broader evaluation should use a labeled image set and varied candidate prompts, then report accuracy and prompt sensitivity separately.
+
 ## Limitations
 
 CLIP compares only the candidate descriptions you provide. Scores are relative to that candidate set and are not calibrated probabilities.
@@ -35,4 +54,4 @@ The notebook downloads the pretrained checkpoint from its upstream model reposit
 
 ## Project status
 
-The notebook and inference workflow are published for experimentation. Runtime results and evaluation findings will be added after the notebook has been executed and its outputs have been checked.
+The notebook contains a reproducible pretrained zero-shot image/text comparison workflow. A qualitative single-image observation is documented below; broader evaluation remains future work.
